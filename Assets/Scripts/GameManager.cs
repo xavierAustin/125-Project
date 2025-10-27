@@ -10,6 +10,7 @@ public class GameManager
     private static bool noHp = true;
     private static int oldest = 0;
     public int score = 0;
+    public bool isPaused = false;
 
     public static GameManager i {
         get{
@@ -48,24 +49,7 @@ public class GameManager
         oldest = (oldest % HPPMAX) + 1;
         return hpPickups[oldest - 1];
     }
-}
-
-/*// just to show i know how to make it w a game object
-public class GameManagerScript : MonoBehaviour
-{
-    private static GameManagerScript _instance;
-    public static GameManagerScript Inst {
-        get{
-            return _instance;
-        }
+    public static void PauseGame(){
+        
     }
-    void Awake(){
-        if (_instance && _instance != this){
-            Destroy(GameObject);
-            return;
-        }
-        _instance = this;
-    }
-    //put the cool functions and shi
 }
-*/

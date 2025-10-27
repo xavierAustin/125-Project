@@ -145,8 +145,9 @@ public class PlayerScript : MonoBehaviour
         if (shootTimer == 20){
             aimPoint = transform.position + camera.transform.forward * 25;
             tracerScale.z = 2;
-            tracer.transform.localPosition = transform.localPosition + Vector3.down * 3;
-            if (Physics.Raycast(transform.localPosition, camera.transform.forward, out hit, Mathf.Infinity, ~0, QueryTriggerInteraction.Ignore))
+            tracer.transform.localPosition = transform.localPosition + Vector3.down * 3 + transform.forward / 2;
+            if (Physics.Raycast(transform.localPosition, camera.transform.forward, out hit, Mathf.Infinity, ~0, QueryTriggerInteraction.Ignore)
+                && !hit.collider.gameObject.GetComponent<PlayerScript>())
                 aimPoint = hit.point;
             tracer.transform.LookAt(aimPoint);
             if (Physics.Raycast(tracer.transform.position, tracer.transform.forward, out hit, Mathf.Infinity, ~0, QueryTriggerInteraction.Ignore)){
